@@ -2270,15 +2270,15 @@ body.is-present-mode .present-controls {
 
     <nav class="sidebar-nav-list" id="deckNav" aria-label="슬라이드 타이틀 목록">
       <button type="button" class="side-nav-btn is-active" data-slide-target="slide-cover">
-        <span class="side-nav-num">COVER</span>
+        <span class="side-nav-num">표지</span>
         <span class="side-nav-text">
           <span class="side-nav-title">해외 의료관광 패키지 사업 제안서</span>
-          <span class="side-nav-sub">표지 · 메디컬타워 3개 과 원스톱 연합</span>
+          <span class="side-nav-sub">메디컬타워 3개 과 원스톱 연합</span>
         </span>
       </button>
 
       <button type="button" class="side-nav-btn" data-slide-target="slide-contents">
-        <span class="side-nav-num">INDEX</span>
+        <span class="side-nav-num">목차</span>
         <span class="side-nav-text">
           <span class="side-nav-title">전체 보고서 구성 목차</span>
           <span class="side-nav-sub">5대 핵심 파트 바로가기</span>
@@ -3687,6 +3687,7 @@ body.is-present-mode .present-controls {
   let isPresentMode = false;
   let currentSlideIdx = 0;
   let isSidebarOpen = window.innerWidth >= 1280;
+  let scrollSpyLockUntil = 0;
 
   function applySidebarState(open) {
     isSidebarOpen = open;
@@ -3747,6 +3748,8 @@ body.is-present-mode .present-controls {
       if (isPresentMode) {
         goToSlide(idx);
       } else {
+        scrollSpyLockUntil = Date.now() + 800;
+        currentSlideIdx = idx;
         slides[idx].scrollIntoView({ behavior: "smooth", block: "start" });
         setActiveNavBySlideId(targetId);
       }
@@ -3774,7 +3777,7 @@ body.is-present-mode .present-controls {
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (isPresentMode) return;
+        if (isPresentMode || Date.now() < scrollSpyLockUntil) return;
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];

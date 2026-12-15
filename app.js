@@ -15,6 +15,7 @@
   let isPresentMode = false;
   let currentSlideIdx = 0;
   let isSidebarOpen = window.innerWidth >= 1280;
+  let scrollSpyLockUntil = 0;
 
   function applySidebarState(open) {
     isSidebarOpen = open;
@@ -75,6 +76,8 @@
       if (isPresentMode) {
         goToSlide(idx);
       } else {
+        scrollSpyLockUntil = Date.now() + 800;
+        currentSlideIdx = idx;
         slides[idx].scrollIntoView({ behavior: "smooth", block: "start" });
         setActiveNavBySlideId(targetId);
       }
@@ -102,7 +105,7 @@
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (isPresentMode) return;
+        if (isPresentMode || Date.now() < scrollSpyLockUntil) return;
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
