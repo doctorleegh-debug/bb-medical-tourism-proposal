@@ -140,6 +140,267 @@ table th,
   min-width: 0;
 }
 
+.btn-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-subtle);
+  color: var(--blue-ink);
+  font-size: 0.81rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-sidebar-toggle:hover,
+body.is-sidebar-open .btn-sidebar-toggle {
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+  color: #ffffff;
+}
+
+.topbar-current-section {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--blue-primary);
+  background: var(--surface-tint);
+  border: 1px solid var(--line-strong);
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 380px;
+}
+
+/* Left Slide-Out Navigation Sidebar */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 53px 0 0 0;
+  z-index: 90;
+  background: rgba(15, 25, 42, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.deck-sidebar {
+  position: fixed;
+  top: 53px;
+  left: 0;
+  bottom: 0;
+  width: 316px;
+  z-index: 95;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  border-right: 1px solid var(--line-soft);
+  box-shadow: 14px 0 34px -18px rgba(16, 44, 84, 0.2);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-sidebar-open .deck-sidebar {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sidebar-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidebar-heading {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink-strong);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sidebar-count-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--blue-primary);
+  background: var(--surface-tint);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.btn-sidebar-close {
+  border: 1px solid var(--line-soft);
+  background: #ffffff;
+  color: var(--ink-muted);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-sidebar-close:hover {
+  border-color: var(--blue-primary);
+  color: var(--blue-primary);
+}
+
+.sidebar-read-track {
+  height: 4px;
+  background: #dde7f3;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sidebar-read-fill {
+  height: 100%;
+  width: 8%;
+  background: linear-gradient(90deg, var(--blue-primary) 0%, #4897ff 100%);
+  transition: width 0.24s ease;
+}
+
+.sidebar-nav-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.side-nav-btn {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+  padding: 9px 11px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 9px;
+  align-items: start;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.side-nav-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--line-soft);
+}
+
+.side-nav-btn.is-active {
+  background: var(--surface-tint);
+  border-color: var(--blue-bright);
+}
+
+.side-nav-num {
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: var(--blue-primary);
+  background: #eef4fc;
+  border-radius: 6px;
+  padding: 4px 5px;
+  text-align: center;
+  line-height: 1.2;
+  margin-top: 1px;
+}
+
+.side-nav-btn.is-active .side-nav-num {
+  background: var(--blue-primary);
+  color: #ffffff;
+}
+
+.side-nav-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.side-nav-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  line-height: 1.35;
+}
+
+.side-nav-btn.is-active .side-nav-title {
+  color: var(--blue-dark);
+  font-weight: 800;
+}
+
+.side-nav-sub {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  line-height: 1.32;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Floating Left-Edge Quick Open Handle when sidebar is closed */
+.sidebar-edge-handle {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 88;
+  background: var(--blue-primary);
+  color: #ffffff;
+  border: 0;
+  border-radius: 0 10px 10px 0;
+  padding: 12px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: var(--shadow-float);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.16s ease;
+}
+
+.sidebar-edge-handle:hover {
+  background: var(--blue-dark);
+}
+
+body.is-sidebar-open .sidebar-edge-handle {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-100%, -50%);
+}
+
+.deck-shell {
+  transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 1480px) {
+  body.is-sidebar-open .deck-shell {
+    padding-left: 316px;
+  }
+}
+
+@media (max-width: 1479px) {
+  body.is-sidebar-open .sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 .brand-mark {
   width: 28px;
   height: 28px;
@@ -383,23 +644,23 @@ body.is-present-mode .present-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--blue-ink);
   padding-bottom: 12px;
-  border-bottom: 1px solid #eef3fa;
+  border-bottom: 1px solid #e4edf8;
 }
 
 .slide-meta-left {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .slide-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
   background: var(--blue-primary);
   display: inline-block;
 }
@@ -1873,6 +2134,14 @@ body.is-present-mode .present-controls {
     padding: 10px 14px;
   }
 
+  .topbar-current-section {
+    display: none;
+  }
+
+  .deck-sidebar {
+    width: min(300px, 86vw);
+  }
+
   .pill-row {
     grid-template-columns: 1fr;
   }
@@ -1906,8 +2175,15 @@ body.is-present-mode .present-controls {
   }
 
   .deck-topbar,
+  .deck-sidebar,
+  .sidebar-backdrop,
+  .sidebar-edge-handle,
   .present-controls {
     display: none !important;
+  }
+
+  .deck-shell {
+    padding-left: 0 !important;
   }
 
   .deck-main {
@@ -1938,26 +2214,18 @@ body.is-present-mode .present-controls {
   <!-- 상단 고정 내비게이션 & 발표/인쇄 컨트롤 -->
   <header class="deck-topbar" aria-label="보고서 탐색 및 보기 도구">
     <div class="topbar-brand">
+      <button type="button" class="btn-sidebar-toggle" id="btnToggleSidebar" aria-expanded="true" aria-controls="deckSidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+        <span>목차 메뉴</span>
+      </button>
       <span class="brand-mark">BB</span>
       <span class="brand-title">해외 의료관광 패키지 사업 제안서</span>
       <span class="brand-date num">2026. 12. 15.</span>
+      <span class="topbar-current-section" id="topbarCurrentSection">표지 · 해외 의료관광 패키지 사업 제안서</span>
     </div>
-
-    <nav class="topbar-nav" id="deckNav" aria-label="슬라이드 바로가기">
-      <button type="button" class="nav-chip is-active" data-slide-target="slide-cover">표지</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-contents">목차</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-summary">01 요약·승인</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-market">02 시장·상권</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-structure">03 사업구조</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-own-corp">04 자체법인설립</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-settlement">05 정산·수수료</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-legal">06 법률·세무</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-packages">07 패키지·동선</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-benchmark">08 벤치마킹</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-prep">09 실무준비</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-schedule">10 추진일정</button>
-      <button type="button" class="nav-chip" data-slide-target="slide-risk">11 리스크·점검표</button>
-    </nav>
 
     <div class="topbar-actions">
       <button type="button" class="btn-tool" id="btnTogglePresent" aria-pressed="false">
@@ -1979,6 +2247,135 @@ body.is-present-mode .present-controls {
     </div>
   </header>
 
+  <!-- 모바일/소형 화면용 배경 딤 및 좌측 슬라이드 메뉴 -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <button type="button" class="sidebar-edge-handle" id="btnEdgeOpenSidebar" aria-label="좌측 목차 메뉴 열기">
+    목차 열기
+  </button>
+
+  <aside class="deck-sidebar" id="deckSidebar" aria-label="보고서 섹션 목차 슬라이드 메뉴">
+    <div class="sidebar-header">
+      <div class="sidebar-header-top">
+        <h2 class="sidebar-heading">
+          <span>제안서 섹션 목차</span>
+          <span class="sidebar-count-pill num" id="sidebarProgressBadge">01 / 13</span>
+        </h2>
+        <button type="button" class="btn-sidebar-close" id="btnCloseSidebar" aria-label="좌측 목차 접기">접기 ◀</button>
+      </div>
+      <div class="sidebar-read-track" aria-hidden="true">
+        <div class="sidebar-read-fill" id="sidebarReadFill"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav-list" id="deckNav" aria-label="슬라이드 타이틀 목록">
+      <button type="button" class="side-nav-btn is-active" data-slide-target="slide-cover">
+        <span class="side-nav-num">COVER</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">해외 의료관광 패키지 사업 제안서</span>
+          <span class="side-nav-sub">표지 · 메디컬타워 3개 과 원스톱 연합</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-contents">
+        <span class="side-nav-num">INDEX</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">전체 보고서 구성 목차</span>
+          <span class="side-nav-sub">5대 핵심 파트 바로가기</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-summary">
+        <span class="side-nav-num num">01</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">제안 요약 및 승인 요청 사항</span>
+          <span class="side-nav-sub">원스톱 동선 · 후불 수수료 · 승인 2건</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-market">
+        <span class="side-nav-num num">02</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">제안 배경 및 시장·마포 상권 데이터</span>
+          <span class="side-nav-sub">외국인 201만 명 · 마포구 19.7% 3위</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-structure">
+        <span class="side-nav-num num">03</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">사업 구조 및 A안·B안 비교 위젯</span>
+          <span class="side-nav-sub">외부 등록 여행사 MOU vs 자체 법인</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-own-corp">
+        <span class="side-nav-num num">04</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">자체 법인: 관광업·유치업 동시 등록</span>
+          <span class="side-nav-sub">종합여행업 + 유치사업자 · 자본금 1억</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-settlement">
+        <span class="side-nav-num num">05</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">정산 구조와 수수료 시뮬레이터</span>
+          <span class="side-nav-sub">병원별 1:1 수납·정산 · 알선 차단</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-legal">
+        <span class="side-nav-num num">06</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">법적·세무 검토 총괄표 (2026 개정)</span>
+          <span class="side-nav-sub">자본금 특례 삭제 · 겸업 금지 · 부가세</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-packages">
+        <span class="side-nav-num num">07</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">패키지 구성 예시 및 1-Day 원스톱 동선</span>
+          <span class="side-nav-sub">검진·통증·숙박 결합 3종 라인업</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-benchmark">
+        <span class="side-nav-num num">08</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">벤치마킹 사례 분석 및 차별화 포인트</span>
+          <span class="side-nav-sub">KMI·아비쥬·호텔 등 선행 사례 5선</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-prep">
+        <span class="side-nav-num num">09</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">성공적 출시를 위한 4대 실무 준비물</span>
+          <span class="side-nav-sub">유치기관 서류 · 다국어 동의서 · 통역</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-schedule">
+        <span class="side-nav-num num">10</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">단계별 추진 일정 (1월 출시 · 춘절·뗏)</span>
+          <span class="side-nav-sub">6단계 패스트트랙 실행 로드맵</span>
+        </span>
+      </button>
+
+      <button type="button" class="side-nav-btn" data-slide-target="slide-risk">
+        <span class="side-nav-num num">11</span>
+        <span class="side-nav-text">
+          <span class="side-nav-title">핵심 리스크와 계약 전 필수 체크리스트</span>
+          <span class="side-nav-sub">4대 형사 리스크 · 사전 확인 8항목</span>
+        </span>
+      </button>
+    </nav>
+  </aside>
+
+  <div class="deck-shell">
   <main class="deck-main" id="deckMain">
     <!-- =========================================================
          COVER: 표지 (레퍼런스 2080 사업 성과 보고서 표지 구조 반영)
@@ -3262,6 +3659,7 @@ body.is-present-mode .present-controls {
       </div>
     </section>
   </main>
+  </div>
 
   <!-- 발표 슬라이드 모드 하단 플로팅 컨트롤러 -->
   <div class="present-controls" id="presentControls" aria-label="슬라이드 넘기기 컨트롤">
@@ -3276,15 +3674,67 @@ body.is-present-mode .present-controls {
   "use strict";
 
   const slides = Array.from(document.querySelectorAll(".slide-card"));
-  const navButtons = Array.from(document.querySelectorAll(".nav-chip"));
+  const navButtons = Array.from(document.querySelectorAll(".side-nav-btn"));
+  const btnToggleSidebar = document.getElementById("btnToggleSidebar");
+  const btnCloseSidebar = document.getElementById("btnCloseSidebar");
+  const btnEdgeOpenSidebar = document.getElementById("btnEdgeOpenSidebar");
+  const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+  const topbarCurrentSection = document.getElementById("topbarCurrentSection");
+  const sidebarProgressBadge = document.getElementById("sidebarProgressBadge");
+  const sidebarReadFill = document.getElementById("sidebarReadFill");
 
-  // 1. Top navigation & scroll spy
+  // 1. Left Slide-Out Sidebar Menu & Scroll Spy
   let isPresentMode = false;
   let currentSlideIdx = 0;
+  let isSidebarOpen = window.innerWidth >= 1280;
+
+  function applySidebarState(open) {
+    isSidebarOpen = open;
+    document.body.classList.toggle("is-sidebar-open", isSidebarOpen);
+    if (btnToggleSidebar) {
+      btnToggleSidebar.setAttribute("aria-expanded", String(isSidebarOpen));
+    }
+  }
+
+  applySidebarState(isSidebarOpen);
+
+  if (btnToggleSidebar) {
+    btnToggleSidebar.addEventListener("click", () => applySidebarState(!isSidebarOpen));
+  }
+  if (btnCloseSidebar) {
+    btnCloseSidebar.addEventListener("click", () => applySidebarState(false));
+  }
+  if (btnEdgeOpenSidebar) {
+    btnEdgeOpenSidebar.addEventListener("click", () => applySidebarState(true));
+  }
+  if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener("click", () => applySidebarState(false));
+  }
 
   function setActiveNavBySlideId(slideId) {
+    const idx = slides.findIndex((s) => s.id === slideId);
+    const displayNum = idx >= 0 ? String(idx + 1).padStart(2, "0") : "01";
+    const totalNum = String(slides.length).padStart(2, "0");
+
+    if (sidebarProgressBadge) {
+      sidebarProgressBadge.textContent = `${displayNum} / ${totalNum}`;
+    }
+    if (sidebarReadFill && slides.length > 0 && idx >= 0) {
+      const pct = Math.round(((idx + 1) / slides.length) * 100);
+      sidebarReadFill.style.width = `${pct}%`;
+    }
+
     navButtons.forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.slideTarget === slideId);
+      const active = btn.dataset.slideTarget === slideId;
+      btn.classList.toggle("is-active", active);
+      if (active) {
+        const numText = btn.querySelector(".side-nav-num")?.textContent?.trim() || "";
+        const titleText = btn.querySelector(".side-nav-title")?.textContent?.trim() || "";
+        if (topbarCurrentSection) {
+          topbarCurrentSection.textContent = `${numText} · ${titleText}`;
+        }
+        btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
     });
   }
 
@@ -3299,6 +3749,10 @@ body.is-present-mode .present-controls {
       } else {
         slides[idx].scrollIntoView({ behavior: "smooth", block: "start" });
         setActiveNavBySlideId(targetId);
+      }
+
+      if (window.innerWidth < 1480) {
+        applySidebarState(false);
       }
     });
   });

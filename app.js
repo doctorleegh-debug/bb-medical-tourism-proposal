@@ -2,15 +2,67 @@
   "use strict";
 
   const slides = Array.from(document.querySelectorAll(".slide-card"));
-  const navButtons = Array.from(document.querySelectorAll(".nav-chip"));
+  const navButtons = Array.from(document.querySelectorAll(".side-nav-btn"));
+  const btnToggleSidebar = document.getElementById("btnToggleSidebar");
+  const btnCloseSidebar = document.getElementById("btnCloseSidebar");
+  const btnEdgeOpenSidebar = document.getElementById("btnEdgeOpenSidebar");
+  const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+  const topbarCurrentSection = document.getElementById("topbarCurrentSection");
+  const sidebarProgressBadge = document.getElementById("sidebarProgressBadge");
+  const sidebarReadFill = document.getElementById("sidebarReadFill");
 
-  // 1. Top navigation & scroll spy
+  // 1. Left Slide-Out Sidebar Menu & Scroll Spy
   let isPresentMode = false;
   let currentSlideIdx = 0;
+  let isSidebarOpen = window.innerWidth >= 1280;
+
+  function applySidebarState(open) {
+    isSidebarOpen = open;
+    document.body.classList.toggle("is-sidebar-open", isSidebarOpen);
+    if (btnToggleSidebar) {
+      btnToggleSidebar.setAttribute("aria-expanded", String(isSidebarOpen));
+    }
+  }
+
+  applySidebarState(isSidebarOpen);
+
+  if (btnToggleSidebar) {
+    btnToggleSidebar.addEventListener("click", () => applySidebarState(!isSidebarOpen));
+  }
+  if (btnCloseSidebar) {
+    btnCloseSidebar.addEventListener("click", () => applySidebarState(false));
+  }
+  if (btnEdgeOpenSidebar) {
+    btnEdgeOpenSidebar.addEventListener("click", () => applySidebarState(true));
+  }
+  if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener("click", () => applySidebarState(false));
+  }
 
   function setActiveNavBySlideId(slideId) {
+    const idx = slides.findIndex((s) => s.id === slideId);
+    const displayNum = idx >= 0 ? String(idx + 1).padStart(2, "0") : "01";
+    const totalNum = String(slides.length).padStart(2, "0");
+
+    if (sidebarProgressBadge) {
+      sidebarProgressBadge.textContent = `${displayNum} / ${totalNum}`;
+    }
+    if (sidebarReadFill && slides.length > 0 && idx >= 0) {
+      const pct = Math.round(((idx + 1) / slides.length) * 100);
+      sidebarReadFill.style.width = `${pct}%`;
+    }
+
     navButtons.forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.slideTarget === slideId);
+      const active = btn.dataset.slideTarget === slideId;
+      btn.classList.toggle("is-active", active);
+      if (active) {
+        const numText = btn.querySelector(".side-nav-num")?.textContent?.trim() || "";
+        const titleText = btn.querySelector(".side-nav-title")?.textContent?.trim() || "";
+        if (topbarCurrentSection) {
+          topbarCurrentSection.textContent = `${numText} · ${titleText}`;
+        }
+        btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
     });
   }
 
@@ -25,6 +77,10 @@
       } else {
         slides[idx].scrollIntoView({ behavior: "smooth", block: "start" });
         setActiveNavBySlideId(targetId);
+      }
+
+      if (window.innerWidth < 1480) {
+        applySidebarState(false);
       }
     });
   });
